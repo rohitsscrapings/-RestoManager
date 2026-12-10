@@ -6,6 +6,16 @@
 
 **Project:** College JavaScript team project
 
+## Team members
+
+| Name | Student ID | Role |
+|---|---:|---|
+| Rohit Buram | 2420029 | Lead Developer and System Integration |
+| Ramandeep Kaur Vajhrana | 2320203 | Menu Management and Validation |
+| Jashandeep Singh | Not provided | User Interface and User Interactions |
+
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the agreed module responsibilities. The allocation describes responsibilities and does not claim individual work or commits have been independently verified.
+
 ## Project overview
 
 RestoManager is a browser-based restaurant management interface for maintaining a menu, creating and tracking table orders, and calculating customer bills. It demonstrates how a restaurant can keep menu availability and order details together instead of relying on separate paper notes or spreadsheets, which can become inconsistent and make totals harder to verify.
@@ -164,4 +174,4 @@ These are development checks, not a claim of exhaustive testing across every bro
 
 ## AI assistance
 
-ChatGPT and GitHub Copilot assisted with development, debugging, testing, and documentation. Team-member contributions will be documented separately once confirmed.
+ChatGPT and GitHub Copilot assisted with development, debugging, testing, and documentation. Agreed team module responsibilities are documented in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
