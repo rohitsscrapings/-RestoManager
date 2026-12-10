@@ -29,7 +29,8 @@
           </a>
           <a class="nav-link" id="nav-orders" href="#orders">
             <span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span>
-            <span class="nav-count nav-count-light" id="ordersNavCount">0</span>
+            <span class="nav-count-context">active</span>
+            <span class="nav-count nav-count-light" id="ordersNavCount" aria-label="0 active orders">0</span>
           </a>
           <a class="nav-link" id="nav-billing" href="#billing">
             <span class="nav-icon" aria-hidden="true">▧</span><span>Billing</span>
@@ -101,7 +102,7 @@
               </article>
               <article class="stat-card">
                 <div class="stat-topline"><span class="stat-label">Available menu items</span><span class="stat-icon stat-icon-orange" aria-hidden="true">≡</span></div>
-                <div class="stat-value"><span id="availableMenuItemsCount">10</span> <span class="stat-unit">items</span></div>
+                <div class="stat-value"><span id="availableMenuItemsCount">10</span> <span class="stat-unit" id="availableMenuItemsUnit">items</span></div>
                 <div class="stat-foot"><span class="stat-neutral"><span id="unavailableMenuItemsCount">2</span> unavailable</span></div>
               </article>
               <article class="stat-card">
@@ -130,8 +131,8 @@
               <aside class="card today-card">
                 <div class="card-heading"><div><h2>Order activity</h2><p class="card-subtitle">Live totals</p></div><span class="glance-icon" aria-hidden="true">✦</span></div>
                 <div class="glance-list">
-                  <div class="glance-row"><span class="glance-symbol glance-symbol-green" aria-hidden="true">◷</span><span><strong><span id="ordersInProgressCount">0</span> orders in progress</strong><small id="ordersInProgressBreakdown">0 pending · 0 preparing</small></span></div>
-                  <div class="glance-row"><span class="glance-symbol glance-symbol-orange" aria-hidden="true">✓</span><span><strong><span id="servedOrdersCount">0</span> served orders</strong><small><span id="cancelledOrdersCount">0</span> cancelled orders</small></span></div>
+                  <div class="glance-row"><span class="glance-symbol glance-symbol-green" aria-hidden="true">◷</span><span><strong><span id="ordersInProgressCount">0</span> <span id="ordersInProgressLabel">orders in progress</span></strong><small id="ordersInProgressBreakdown">0 pending · 0 preparing</small></span></div>
+                  <div class="glance-row"><span class="glance-symbol glance-symbol-orange" aria-hidden="true">✓</span><span><strong><span id="servedOrdersCount">0</span> <span id="servedOrdersLabel">served orders</span></strong><small><span id="cancelledOrdersCount">0</span> <span id="cancelledOrdersLabel">cancelled orders</span></small></span></div>
                   <div class="glance-row"><span class="glance-symbol glance-symbol-blue" aria-hidden="true">◉</span><span><strong><span id="unpaidOrdersCount">0</span> unpaid orders</strong><small>Not yet checked out</small></span></div>
                 </div>
                 <div class="glance-note"><span aria-hidden="true">✧</span><span>Dashboard totals are based on orders saved in this browser.</span></div>
@@ -219,7 +220,11 @@
 
               <aside class="card billing-card" id="billing" aria-labelledby="billingTitle">
                 <div class="card-heading"><div><p class="eyebrow">ORDER SUMMARY · CAD</p><h2 id="billingTitle">Billing</h2></div><span class="billing-icon" aria-hidden="true">$</span></div>
-                <div class="billing-order-ref"><span>Order reference</span><strong id="billingOrderRef">Draft order</strong></div>
+                <div class="billing-order-ref">
+                  <span id="billingContextLabel">Current draft cart</span>
+                  <strong id="billingOrderRef">Draft cart</strong>
+                  <small id="billingCustomerName" hidden></small>
+                </div>
                 <div class="billing-lines">
                   <div><span>Subtotal</span><strong id="billingSubtotal">$0.00</strong></div>
                   <div><span>GST <small>(5%)</small></span><strong id="billingGst">$0.00</strong></div>

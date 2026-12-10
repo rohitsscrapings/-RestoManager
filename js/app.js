@@ -86,6 +86,10 @@ try {
   showToast("Saved orders could not be loaded: " + error.message);
 }
 
+function formatCountLabel(count, singularLabel, pluralLabel) {
+  return count + " " + (count === 1 ? singularLabel : pluralLabel);
+}
+
 function updateMenuCounts(visibleCount) {
   const counts = getMenuItemCounts(menuItems);
 
@@ -93,12 +97,15 @@ function updateMenuCounts(visibleCount) {
   document.getElementById("menuHeadingCount").textContent = counts.total;
   document.getElementById("availableMenuItemsCount").textContent = counts.available;
   document.getElementById("unavailableMenuItemsCount").textContent = counts.unavailable;
+  document.getElementById("availableMenuItemsUnit").textContent =
+    counts.available === 1 ? "item" : "items";
 
   if (visibleCount === counts.total) {
-    document.getElementById("menuItemsSummary").textContent = "Showing " + counts.total + " menu items";
+    document.getElementById("menuItemsSummary").textContent =
+      "Showing " + formatCountLabel(counts.total, "menu item", "menu items");
   } else {
     document.getElementById("menuItemsSummary").textContent =
-      "Showing " + visibleCount + " of " + counts.total + " menu items";
+      "Showing " + visibleCount + " of " + formatCountLabel(counts.total, "menu item", "menu items");
   }
 }
 
@@ -401,12 +408,22 @@ function updateDashboardStats() {
   document.getElementById("averagePaidOrderValue").textContent =
     formatCurrencyCAD(orderStats.averageOrderValue);
   document.getElementById("ordersInProgressCount").textContent = orderStats.ordersInProgress;
+  document.getElementById("ordersInProgressLabel").textContent =
+    orderStats.ordersInProgress === 1 ? "order in progress" : "orders in progress";
   document.getElementById("ordersInProgressBreakdown").textContent =
     orderStats.pendingCount + " pending · " + orderStats.preparingCount + " preparing";
   document.getElementById("servedOrdersCount").textContent = orderStats.servedCount;
+  document.getElementById("servedOrdersLabel").textContent =
+    orderStats.servedCount === 1 ? "served order" : "served orders";
   document.getElementById("cancelledOrdersCount").textContent = orderStats.cancelledCount;
+  document.getElementById("cancelledOrdersLabel").textContent =
+    orderStats.cancelledCount === 1 ? "cancelled order" : "cancelled orders";
   document.getElementById("unpaidOrdersCount").textContent = orderStats.unpaidOrderCount;
   document.getElementById("ordersNavCount").textContent = orderStats.ordersInProgress;
+  document.getElementById("ordersNavCount").setAttribute(
+    "aria-label",
+    formatCountLabel(orderStats.ordersInProgress, "active order", "active orders")
+  );
   document.getElementById("ordersInProgressBadge").textContent =
     orderStats.ordersInProgress + " in progress";
 
@@ -449,7 +466,7 @@ function createRecentOrderRow(order, index) {
   customerGroup.append(avatar, document.createTextNode(order.customer));
   customerCell.appendChild(customerGroup);
   row.append(customerCell);
-  row.appendChild(createTableCell("", getOrderItemCount(order.items) + " items"));
+  row.appendChild(createTableCell("", formatCountLabel(getOrderItemCount(order.items), "item", "items")));
   row.appendChild(createTableCell("money-cell", formatCurrencyCAD(total)));
   const statusCell = document.createElement("td");
   statusCell.appendChild(createStatusPill(order.status));
@@ -481,7 +498,7 @@ function renderRecentOrders() {
 
   document.getElementById("recentOrdersEmptyState").hidden = recentOrders.length > 0;
   document.getElementById("recentOrdersSummary").textContent =
-    "Showing " + recentOrders.length + " of " + orders.length + " orders";
+    "Showing " + recentOrders.length + " of " + formatCountLabel(orders.length, "order", "orders");
 }
 
 function renderOrderMenuRow(order) {
@@ -499,7 +516,7 @@ function renderOrderMenuRow(order) {
   customerDetails.append(customerName, tableName);
   customerCell.appendChild(customerDetails);
   row.append(customerCell);
-  row.appendChild(createTableCell("", getOrderItemCount(order.items) + " items"));
+  row.appendChild(createTableCell("", formatCountLabel(getOrderItemCount(order.items), "item", "items")));
   row.appendChild(createTableCell("money-cell", formatCurrencyCAD(calculateOrderBill(order.items).total)));
 
   const statusCell = document.createElement("td");
@@ -570,7 +587,7 @@ function renderOrdersTable() {
   }
   ordersEmptyState.hidden = visibleOrders.length > 0;
   document.getElementById("ordersListSummary").textContent =
-    "Showing " + visibleOrders.length + " of " + orders.length + " orders";
+    "Showing " + visibleOrders.length + " of " + formatCountLabel(orders.length, "order", "orders");
 }
 
 function renderCart() {
@@ -660,7 +677,9 @@ function updateBillingCard() {
   const isEditingSelectedOrder = savedOrder && editingOrderId === savedOrder.id;
   const billItems = savedOrder && !isEditingSelectedOrder ? savedOrder.items : cartItems;
   const bill = calculateOrderBill(billItems);
+  const contextLabel = document.getElementById("billingContextLabel");
   const reference = document.getElementById("billingOrderRef");
+  const customerLabel = document.getElementById("billingCustomerName");
   const paymentStatus = document.getElementById("billingPaymentStatus");
   const checkoutButton = document.getElementById("checkoutButton");
   const printButton = document.getElementById("printBillButton");
@@ -671,8 +690,18 @@ function updateBillingCard() {
   document.getElementById("billingTax").textContent = formatCurrencyCAD(bill.totalTax);
   document.getElementById("billingTotal").textContent = formatCurrencyCAD(bill.total);
 
-  if (savedOrder) {
+  if (isEditingSelectedOrder) {
+    contextLabel.textContent = "Editing unsaved changes";
+    reference.textContent = "Editing #" + savedOrder.id;
+    customerLabel.textContent = customerNameInput.value.trim()
+      ? "Customer: " + customerNameInput.value.trim()
+      : "Customer not set";
+    paymentStatus.textContent = "Unsaved edits · not checked out";
+    paymentStatus.className = "billing-payment-status status-pill status-unpaid";
+  } else if (savedOrder) {
+    contextLabel.textContent = "Saved order";
     reference.textContent = "#" + savedOrder.id;
+    customerLabel.textContent = savedOrder.customer + " · " + savedOrder.table;
     paymentStatus.textContent = savedOrder.isPaid ? "Paid" : "Unpaid";
     paymentStatus.className = savedOrder.isPaid
       ? "billing-payment-status status-pill status-paid"
@@ -681,14 +710,23 @@ function updateBillingCard() {
       paymentStatus.textContent += " · Cancelled";
     }
   } else if (editingOrderId) {
+    contextLabel.textContent = "Editing unsaved changes";
     reference.textContent = "Editing #" + editingOrderId;
+    customerLabel.textContent = customerNameInput.value.trim()
+      ? "Customer: " + customerNameInput.value.trim()
+      : "Customer not set";
     paymentStatus.textContent = "Unsaved changes";
     paymentStatus.className = "billing-payment-status status-pill status-unpaid";
   } else {
-    reference.textContent = "Draft order";
+    contextLabel.textContent = "Current draft cart";
+    reference.textContent = "Draft cart";
+    customerLabel.textContent = customerNameInput.value.trim()
+      ? "Customer: " + customerNameInput.value.trim()
+      : "";
     paymentStatus.textContent = "Draft · not saved";
     paymentStatus.className = "billing-payment-status status-pill status-unpaid";
   }
+  customerLabel.hidden = customerLabel.textContent.length === 0;
 
   checkoutButton.disabled = !savedOrder || savedOrder.isPaid ||
     savedOrder.status === "Cancelled" || Boolean(isEditingSelectedOrder);
@@ -1068,6 +1106,7 @@ document.getElementById("resetMenuFormButton").addEventListener("click", functio
 });
 document.getElementById("addOrderItemButton").addEventListener("click", addOrderFormItem);
 orderForm.addEventListener("submit", submitOrder);
+customerNameInput.addEventListener("input", updateBillingCard);
 orderSearch.addEventListener("input", renderOrdersTable);
 orderStatusFilter.addEventListener("change", renderOrdersTable);
 document.getElementById("cancelOrderEditButton").addEventListener("click", cancelOrderEditing);
