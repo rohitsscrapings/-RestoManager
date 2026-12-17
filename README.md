@@ -11,10 +11,9 @@
 | Name | Student ID | Role |
 |---|---:|---|
 | Rohit Buram | 2420029 | Lead Developer and System Integration |
-| Ramandeep Kaur Vajhrana | 2320203 | Menu Management and Validation |
-| Jashandeep Singh | Not provided | User Interface and User Interactions |
+| Ramandeep Kaur Vajhrana | 2320203 | AI-Assisted Collaboration and Feature Demonstration |
 
-See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the agreed module responsibilities. The allocation describes responsibilities and does not claim individual work or commits have been independently verified.
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the final team responsibilities and development attribution.
 
 ## Project overview
 
@@ -57,6 +56,7 @@ The application does not require JavaScript frameworks, a backend, or npm packag
 RestoManager/
 ├── index.html
 ├── README.md
+├── CONTRIBUTIONS.md
 ├── css/
 │   └── style.css
 ├── js/
@@ -174,4 +174,4 @@ These are development checks, not a claim of exhaustive testing across every bro
 
 ## AI assistance
 
-ChatGPT and GitHub Copilot assisted with development, debugging, testing, and documentation. Agreed team module responsibilities are documented in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+The team reports collaborating using ChatGPT. GitHub Copilot also assisted development. Rohit Buram led the implementation of the complete application, and Ramandeep Kaur Vajhrana's responsibilities are documented for the final demonstration in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). This documentation does not claim that Ramandeep independently implemented features or made GitHub commits.
